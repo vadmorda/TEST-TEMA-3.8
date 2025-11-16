@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test 8 - La escultura y la pintura en el arte gótico</title>
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+            "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 0% 0%, #38bdf8 0, transparent 45%),
+                    radial-gradient(circle at 100% 100%, #a855f7 0, transparent 45%),
+                    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 40%),
+                    #020617;
+        color: #0f172a;
+    }
+
+    .shell {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .card {
+        position: relative;
+        background: rgba(15, 23, 42, 0.82);
+        border-radius: 24px;
+        padding: 24px 26px 22px;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        backdrop-filter: blur(18px);
+        color: #e5e7eb;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .card-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        margin: 0 0 3px;
+        text-align: center;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #f9fafb;
+    }
+
+    .tagline {
+        text-align:center;
+        font-size:0.9rem;
+        color:#9ca3af;
+        margin-bottom:16px;
+    }
+
+    .pill-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:8px;
+        margin-bottom:14px;
+        font-size:0.8rem;
+        color:#9ca3af;
+    }
+    .pill {
+        padding:5px 11px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.6);
+        background:rgba(15,23,42,0.8);
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+    }
+    .pill span.dot {
+        display:inline-block;
+        width:7px;
+        height:7px;
+        border-radius:50%;
+        background:#22c55e;
+    }
+
+    .progress-wrap { margin-bottom:10px; }
+    .progress-bar-bg {
+        width:100%;
+        height:9px;
+        border-radius:999px;
+        background:rgba(15,23,42,0.9);
+        border:1px solid rgba(55,65,81,0.9);
+        overflow:hidden;
+    }
+    .progress-bar-fill {
+        height:100%;
+        width:0%;
+        border-radius:999px;
+        background:linear-gradient(90deg,#22c55e,#38bdf8,#a855f7);
+        box-shadow:0 0 8px rgba(56,189,248,0.8);
+        transition:width 0.28s ease;
+    }
+    .progress-label {
+        margin-top:4px;
+        font-size:0.78rem;
+        text-align:right;
+        color:#9ca3af;
+    }
+
+    .question-block { margin-top:12px; }
+
+    .question-text { margin-bottom:12px; }
+    .q-es {
+        display:block;
+        font-size:1.02rem;
+        font-weight:600;
+        color:#e5e7eb;
+        margin-bottom:3px;
+    }
+    .q-ua {
+        display:block;
+        font-size:0.94rem;
+        font-style:italic;
+        color:#cbd5f5;
+        opacity:0.9;
+    }
+
+    .options { margin-top:10px; }
+
+    .option {
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.5);
+        padding:9px 11px 8px;
+        margin-bottom:8px;
+        display:flex;
+        align-items:flex-start;
+        gap:8px;
+        cursor:pointer;
+        background:radial-gradient(circle at 0 0,rgba(148,163,184,0.18),transparent 60%);
+        transition:border-color 0.15s ease,transform 0.05s ease,background 0.15s ease;
+    }
+    .option:hover {
+        border-color:#38bdf8;
+        transform:translateY(-1px);
+        background:radial-gradient(circle at 0 0,rgba(56,189,248,0.22),transparent 65%);
+    }
+    .option input {
+        margin-top:4px;
+        accent-color:#38bdf8;
+        cursor:pointer;
+    }
+    .option-text { font-size:0.95rem; color:#e5e7eb; }
+    .option-text .es {
+        display:block;
+        font-weight:500;
+    }
+    .option-text .ua {
+        display:block;
+        font-size:0.9rem;
+        font-style:italic;
+        color:#cbd5f5;
+        opacity:0.95;
+        margin-top:2px;
+    }
+
+    .short-answer {
+        width:100%;
+        margin-top:8px;
+        padding:10px 12px;
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:rgba(15,23,42,0.8);
+        color:#e5e7eb;
+        font-size:0.97rem;
+        outline:none;
+        transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease;
+    }
+    .short-answer::placeholder { color:#6b7280; }
+    .short-answer:focus {
+        border-color:#38bdf8;
+        box-shadow:0 0 0 1px rgba(56,189,248,0.55);
+        background:rgba(15,23,42,0.95);
+    }
+
+    .nav-row {
+        margin-top:18px;
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    .btn {
+        border-radius:999px;
+        border:none;
+        padding:9px 18px;
+        font-size:0.92rem;
+        font-weight:500;
+        cursor:pointer;
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        transition:transform 0.07s ease,box-shadow 0.2s ease,background 0.15s ease,color 0.15s ease;
+        white-space:nowrap;
+    }
+
+    .btn-primary {
+        background:linear-gradient(135deg,#38bdf8,#6366f1);
+        color:#0f172a;
+        box-shadow:0 14px 30px rgba(56,189,248,0.45);
+    }
+    .btn-primary:hover {
+        transform:translateY(-1px);
+        box-shadow:0 18px 40px rgba(56,189,248,0.6);
+        background:linear-gradient(135deg,#22c55e,#6366f1);
+    }
+
+    .btn-ghost {
+        background:transparent;
+        color:#e5e7eb;
+        border:1px solid rgba(148,163,184,0.7);
+    }
+    .btn-ghost:hover {
+        background:rgba(15,23,42,0.85);
+        transform:translateY(-1px);
+    }
+
+    .btn:disabled {
+        opacity:0.4;
+        cursor:default;
+        transform:none;
+        box-shadow:none;
+    }
+
+    .hint {
+        margin-top:6px;
+        font-size:0.78rem;
+        color:#9ca3af;
+    }
+
+    .hidden { display:none; }
+
+    #result-card h2 { font-size:1.3rem; }
+
+    .summary {
+        margin-top:10px;
+        font-size:0.96rem;
+        color:#e5e7eb;
+    }
+    .summary strong { color:#a5b4fc; }
+
+    .list-fails {
+        margin-top:12px;
+        max-height:220px;
+        overflow-y:auto;
+        padding-right:6px;
+        font-size:0.9rem;
+        color:#e5e7eb;
+    }
+    .list-fails li {
+        margin-bottom:8px;
+        padding-bottom:6px;
+        border-bottom:1px dashed rgba(148,163,184,0.45);
+    }
+    .list-fails .es {
+        display:block;
+        font-weight:500;
+    }
+    .list-fails .ua {
+        display:block;
+        font-style:italic;
+        color:#cbd5f5;
+        margin-top:2px;
+    }
+
+    .retry-row {
+        margin-top:16px;
+        text-align:center;
+    }
+
+    @media (max-width:640px){
+        .card{padding:18px 16px 16px;border-radius:18px;}
+        h1{font-size:1.2rem;}
+        .nav-row{flex-direction:column-reverse;}
+        .btn{width:100%;justify-content:center;}
+        .progress-label{text-align:left;}
+    }
+</style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- TARJETA DEL TEST -->
+    <div id="test-card" class="card">
+        <div class="card-inner">
+            <h1>Test 8 · La escultura y la pintura en el arte gótico</h1>
+            <div class="tagline">Geografía e Historia · Español 🇪🇸 · Українська 🇺🇦</div>
+
+            <div class="pill-row">
+                <div class="pill">
+                    <span class="dot"></span>
+                    <span>Bloque 8 · Escultura y pintura góticas</span>
+                </div>
+                <div class="pill">
+                    <span>Modo práctica</span>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <div id="progress-label" class="progress-label"></div>
+            </div>
+
+            <div id="question-container" class="question-block"></div>
+        </div>
+    </div>
+
+    <!-- TARJETA DE RESULTADOS -->
+    <div id="result-card" class="card hidden">
+        <div class="card-inner" id="result-content"></div>
+    </div>
+</div>
+
+<script>
+// -----------------------------
+// PREGUNTAS TEST 8 – Escultura y pintura góticas
+// -----------------------------
+const preguntas = [
+    {
+        tipo: "multi",
+        es: "¿Qué buscó la escultura gótica en comparación con el Románico?",
+        ua: "Чого прагнула готична скульптура порівняно з романською?",
+        opciones: [
+            { es: "Mayor rigidez y falta de movimiento", ua: "Більшої жорсткості й відсутності руху" }, // 0
+            { es: "Más humanidad, movimiento y gestos naturales", ua: "Більшої людяності, руху та природних жестів" }, // 1 ✔
+            { es: "Eliminar las figuras humanas y dejar solo decoración", ua: "Повністю відмовитися від людських фігур і залишити лише декор" } // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué rasgo de las vestiduras es típico de la escultura gótica?",
+        ua: "Яка риса одягу є типовою для готичної скульптури?",
+        opciones: [
+            { es: "Túnicas lisas sin pliegues", ua: "Гладкі туніки без складок" }, // 0
+            { es: "Pliegues muy esquemáticos y rectos", ua: "Дуже схематичні й прямі складки" }, // 1
+            { es: "Pliegues más reales y trabajados", ua: "Більш реалістичні та опрацьовані складки" } // 2 ✔
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué aportaba la policromía a las esculturas góticas?",
+        ua: "Що додавала поліхромія готичним скульптурам?",
+        opciones: [
+            { es: "Más realismo y viveza a las figuras", ua: "Більший реалізм і жвавість фігур" }, // 0 ✔
+            { es: "Las hacía invisibles desde lejos", ua: "Робила їх невидимими здалеку" },          // 1
+            { es: "Servía solo para marcar errores", ua: "Служила лише для позначення помилок" }    // 2
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        es: "¿Cuál era la temática principal de la escultura gótica?",
+        ua: "Яка тематика переважала в готичній скульптурі?",
+        opciones: [
+            { es: "Escenas deportivas", ua: "Спортивні сцени" },                         // 0
+            { es: "Temas mayoritariamente religiosos", ua: "Переважно релігійні сюжети" }, // 1 ✔
+            { es: "Paisajes sin personajes", ua: "Пейзажі без персонажів" }              // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué tipo de escultura decoraba especialmente portadas y fachadas?",
+        ua: "Який тип скульптури особливо прикрашав портали й фасади?",
+        opciones: [
+            { es: "Portales con figuras en jambas y arquivoltas", ua: "Портали з фігурами на одвірках і арках" }, // 0 ✔
+            { es: "Pequeñas figuras escondidas en sótanos", ua: "Малі фігури, сховані в підвалах" },             // 1
+            { es: "Esculturas solo en el interior de las casas", ua: "Скульптури лише в житлових будинках" }      // 2
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        es: "¿Para qué servían las gárgolas en la arquitectura gótica?",
+        ua: "Для чого служили ґарґойлі в готичній архітектурі?",
+        opciones: [
+            { es: "Como simples adornos sin función", ua: "Як прості прикраси без функції" },     // 0
+            { es: "Como desagües para sacar el agua de lluvia", ua: "Як водостоки для відведення дощової води" }, // 1 ✔
+            { es: "Como campanarios móviles", ua: "Як рухомі дзвіниці" }                           // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué es un retablo gótico?",
+        ua: "Що таке готичний ретабло?",
+        opciones: [
+            { es: "Una alfombra colgada en la pared", ua: "Килим, підвішений на стіні" }, // 0
+            { es: "Una estructura de madera con relieves y pinturas, situada tras el altar", ua: "Дерев’яна конструкція з рельєфами й живописом за вівтарем" }, // 1 ✔
+            { es: "Un pequeño libro de oraciones", ua: "Невелика молитовна книжка" }       // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "En la pintura gótica, ¿qué género ganó importancia entre nobles y burgueses?",
+        ua: "Який жанр у готичному живописі став важливим для знаті й міщан?",
+        opciones: [
+            { es: "El paisaje puro", ua: "Чистий пейзаж" },                   // 0
+            { es: "El retrato", ua: "Портрет" },                              // 1 ✔
+            { es: "La naturaleza muerta", ua: "Натюрморт" }                   // 2
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué rasgo es típico de la pintura gótica?",
+        ua: "Яка риса є типовою для готичного живопису?",
+        opciones: [
+            { es: "Uso abundante de colores intensos y dorado", ua: "Широке використання яскравих кольорів і золота" }, // 0 ✔
+            { es: "Ausencia total de color", ua: "Повна відсутність кольору" },                                         // 1
+            { es: "Solo líneas en blanco y negro", ua: "Лише чорні й білі контури" }                                    // 2
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        es: "¿Qué técnica pictórica se desarrolló en Flandes en el siglo XV?",
+        ua: "Яку живописну техніку розробили у Фландрії у XV столітті?",
+        opciones: [
+            { es: "La pintura al temple sobre yeso", ua: "Темперний живопис по штукатурці" }, // 0
+            { es: "La técnica del óleo", ua: "Техніку олійного живопису" },                    // 1 ✔
+            { es: "La fotografía en blanco y negro", ua: "Чорно-білу фотографію" }            // 2
+        ],
+        correcta: 1
+    },
+
+    // 5 CORTAS
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de las figuras fantásticas que servían como desagües.",
+        ua: "Напиши назву фантастичних фігур, які служили водостоками.",
+        respuesta: "gárgolas"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de la gran estructura de madera situada detrás del altar.",
+        ua: "Напиши назву великої дерев’яної конструкції за вівтарем.",
+        respuesta: "retablo"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de las pequeñas pinturas decorativas en los libros.",
+        ua: "Напиши назву малих декоративних зображень у книгах.",
+        respuesta: "miniaturas"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de la técnica de pintura que usa colores mezclados con aceite.",
+        ua: "Напиши назву живописної техніки, що використовує фарби на олії.",
+        respuesta: "óleo"
+    },
+    {
+        tipo: "corta",
+        es: "Escribe el nombre de un pintor gótico como el italiano mencionado en el tema.",
+        ua: "Напиши ім’я одного з готичних художників, наприклад італійського, згаданого в темі.",
+        respuesta: "Giotto"
+    }
+];
+
+// -----------------------------
+// ORDEN ALEATORIO
+// -----------------------------
+let orden = [...preguntas.keys()];
+
+function barajar(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+barajar(orden);
+
+let indice = 0; // posición dentro de 'orden'
+let respuestasUsuario = new Array(preguntas.length).fill(null);
+
+function actualizarProgreso() {
+    const barra = document.getElementById("progress-bar");
+    const label = document.getElementById("progress-label");
+    const porcentaje = ((indice + 1) / preguntas.length) * 100;
+    barra.style.width = porcentaje + "%";
+    label.textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
+}
+
+function renderPregunta() {
+    const cont = document.getElementById("question-container");
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    actualizarProgreso();
+
+    let html = `
+        <div class="question-text">
+            <span class="q-es">${q.es}</span>
+            <span class="q-ua">${q.ua}</span>
+        </div>
+    `;
+
+    if (q.tipo === "multi") {
+        html += `<div class="options">`;
+        const respGuardada = respuestasUsuario[idxPregunta];
+        q.opciones.forEach((op, iOp) => {
+            const checked = respGuardada === iOp ? "checked" : "";
+            html += `
+                <label class="option">
+                    <input type="radio" name="resp" value="${iOp}" ${checked}>
+                    <div class="option-text">
+                        <span class="es">${op.es}</span>
+                        <span class="ua">${op.ua}</span>
+                    </div>
+                </label>
+            `;
+        });
+        html += `</div>`;
+    } else {
+        const valor = respuestasUsuario[idxPregunta] ?? "";
+        html += `
+            <input
+                id="short-answer"
+                class="short-answer"
+                type="text"
+                value="${valor}"
+                placeholder="Escribe tu respuesta · Напиши відповідь"
+            >
+            <div class="hint">1–2 palabras son suficientes · 1–2 слова достатньо</div>
+        `;
+    }
+
+    html += `
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="anterior()" ${indice === 0 ? "disabled" : ""}>
+                ◀ Anterior
+            </button>
+            <button class="btn btn-primary" onclick="siguiente()">
+                ${indice === preguntas.length - 1 ? "Terminar test" : "Siguiente ▶"}
+            </button>
+        </div>
+    `;
+
+    cont.innerHTML = html;
+}
+
+function guardarRespuestaActual() {
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    if (q.tipo === "multi") {
+        const marcada = document.querySelector("input[name='resp']:checked");
+        if (!marcada) return false;
+        respuestasUsuario[idxPregunta] = parseInt(marcada.value);
+        return true;
+    } else {
+        const input = document.getElementById("short-answer");
+        if (!input) return false;
+        const valor = input.value.trim();
+        if (valor === "") return false;
+        respuestasUsuario[idxPregunta] = valor;
+        return true;
+    }
+}
+
+// normalizar texto (quita mayúsculas y acentos)
+function normalizarTexto(str) {
+    return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function siguiente() {
+    if (!guardarRespuestaActual()) {
+        return; // no avanza si no responde
+    }
+    indice++;
+    if (indice >= preguntas.length) {
+        mostrarResultados();
+    } else {
+        renderPregunta();
+    }
+}
+
+function anterior() {
+    if (indice === 0) return;
+    indice--;
+    renderPregunta();
+}
+
+function mostrarResultados() {
+    const testCard = document.getElementById("test-card");
+    const resultCard = document.getElementById("result-card");
+    const resultContent = document.getElementById("result-content");
+
+    testCard.classList.add("hidden");
+    resultCard.classList.remove("hidden");
+
+    let correctas = 0;
+    const fallos = [];
+
+    preguntas.forEach((q, idx) => {
+        const resp = respuestasUsuario[idx];
+        if (resp === null) {
+            fallos.push(q);
+            return;
+        }
+        if (q.tipo === "multi") {
+            if (resp === q.correcta) correctas++;
+            else fallos.push(q);
+        } else {
+            const esperado = normalizarTexto(q.respuesta);
+            const dado = normalizarTexto(String(resp));
+            if (dado === esperado) {
+                correctas++;
+            } else {
+                fallos.push(q);
+            }
+        }
+    });
+
+    const total = preguntas.length;
+    const errores = total - correctas;
+
+    let html = `
+        <h2>Resultados del test</h2>
+        <div class="summary">
+            ✅ Aciertos: <strong>${correctas}</strong><br>
+            ❌ Errores: <strong>${errores}</strong>
+        </div>
+    `;
+
+    if (fallos.length > 0) {
+        html += `<div class="summary" style="margin-top:10px;">
+            Preguntas que deberías repasar:
+        </div>
+        <ul class="list-fails">
+        `;
+        fallos.forEach(q => {
+            html += `
+                <li>
+                    <span class="es">${q.es}</span>
+                    <span class="ua">${q.ua}</span>
+                </li>
+            `;
+        });
+        html += `</ul>`;
+    }
+
+    html += `
+        <div class="retry-row">
+            <button class="btn btn-primary" onclick="location.reload()">
+                🔁 Volver a hacer el test
+            </button>
+        </div>
+    `;
+
+    resultContent.innerHTML = html;
+}
+
+// Iniciar
+renderPregunta();
+</script>
+</body>
+</html>
